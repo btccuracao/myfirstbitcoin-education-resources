@@ -13,6 +13,10 @@ BTC Curacao is a community in the [My First Bitcoin education network](https://n
 
 Also from BTC Curacao: the [Bitcoin Blockchain Game](https://runycalmera.github.io/bitcoin-blockchain-game/), an interactive site for hashing, nonces and blocks.
 
+## Graduations
+
+Three in-person diploma cohorts in 2026, 22 graduates: see the [graduation photos](photos/graduations/).
+
 ## How each resource is described
 
 Every folder has a README with: the lesson it fits, time needed, what you need, the steps, and the questions to ask the class.
