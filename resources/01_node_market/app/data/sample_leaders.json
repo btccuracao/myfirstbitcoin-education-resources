@@ -1,0 +1,92 @@
+{
+  "_readme": "Optional demo leaders (not real people) to show matching. Import with: python3 server.py --import data/sample_leaders.json",
+  "leaders": [
+    {
+      "name": "Sample Leader A",
+      "node": "Sample Node Lightning",
+      "country": "Sample country A",
+      "npub": "npub-sample-a",
+      "email": "sample-a@example.org",
+      "code": "SAMPLE-A",
+      "sample": true,
+      "bids": [
+        {
+          "title": "LNbits node workshop",
+          "description": "Hands-on session: install LNbits, create wallets and run your own Lightning node."
+        },
+        {
+          "title": "Bolt Card setup",
+          "description": "How to put sats on a Bolt Card with LNbits."
+        },
+        {
+          "title": "BTCPay Server for merchants",
+          "description": "Set up BTCPay Server so local businesses can accept Bitcoin."
+        }
+      ],
+      "asks": [
+        {
+          "title": "Exercises and games for my class",
+          "description": "Ready-made exercises and games that make my Bitcoin class more fun."
+        },
+        {
+          "title": "Short educational videos",
+          "description": "Help producing short videos for our students."
+        }
+      ]
+    },
+    {
+      "name": "Sample Leader B",
+      "node": "Sample Node Savings",
+      "country": "Sample country B",
+      "npub": "npub-sample-b",
+      "email": "sample-b@example.org",
+      "code": "SAMPLE-B",
+      "sample": true,
+      "bids": [
+        {
+          "title": "Multisig treasury setup",
+          "description": "Step-by-step multi signature setup for a community treasury with hardware wallets."
+        },
+        {
+          "title": "Geyser fund launch coaching",
+          "description": "We launched two Geyser crowdfunding campaigns and can coach you through yours."
+        }
+      ],
+      "asks": [
+        {
+          "title": "Mentorship on AI agents",
+          "description": "Looking for mentoring on using AI agents in our education programme."
+        },
+        {
+          "title": "CBDC classroom exercise",
+          "description": "An exercise that explains CBDCs versus Bitcoin to students."
+        }
+      ]
+    },
+    {
+      "name": "Sample Leader C",
+      "node": "Sample Node Circular Economy",
+      "country": "Sample country C",
+      "npub": "npub-sample-c",
+      "email": "sample-c@example.org",
+      "code": "SAMPLE-C",
+      "sample": true,
+      "bids": [
+        {
+          "title": "Bitcoin for businesses toolkit",
+          "description": "Flyers, slides and a merchant onboarding checklist to bring Bitcoin to local businesses."
+        },
+        {
+          "title": "Starting an online Bitcoin business",
+          "description": "Our experience building an online shop that accepts Lightning payments."
+        }
+      ],
+      "asks": [
+        {
+          "title": "Card and table paper games",
+          "description": "Paper card games to teach money to children without screens."
+        }
+      ]
+    }
+  ]
+}

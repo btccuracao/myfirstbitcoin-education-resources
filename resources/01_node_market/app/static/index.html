@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node Market · My First Bitcoin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38' fill='%23FFD60A'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 100 100">
+    <polygon points="50,6 61,38 95,39 68,59 78,92 50,72 22,92 32,59 5,39 39,38" fill="none" stroke="#C4A8F0" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="50" cy="6" r="6" fill="#FFD60A"/><circle cx="95" cy="39" r="6" fill="#FFD60A"/><circle cx="78" cy="92" r="6" fill="#FFD60A"/>
+    <circle cx="22" cy="92" r="6" fill="#FFD60A"/><circle cx="5" cy="39" r="6" fill="#FFD60A"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <!-- ============ login -->
+  <section id="login" class="login hidden">
+    <div class="card">
+      <svg class="bigstar"><use href="#logo"/></svg>
+      <h1>Node <span>Market</span></h1>
+      <p>Welcome to the Node Market galaxy of the My First Bitcoin community.<br>Offer and ask whatever you need for your Bitcoin education journey.</p>
+      <form id="loginForm">
+        <label class="field"><span>Your community leader code</span>
+          <span class="pw"><input id="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your code" required><button type="button" id="peek" class="peek" aria-label="Show code" title="Show code">👁</button></span></label>
+        <div class="err" id="loginErr"></div>
+        <button class="btn gold big" type="submit">Enter the galaxy ✦</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ app -->
+  <div id="app" class="hidden">
+    <header class="top">
+      <div class="brand"><svg class="logo"><use href="#logo"/></svg><div>Node Market<small>My First Bitcoin · Bid &amp; Ask</small></div></div>
+      <nav class="tabs" id="tabs">
+        <button data-tab="mine" class="on">My Node Market</button>
+        <button data-tab="market">All Bids &amp; Asks</button>
+        <button data-tab="matches">My Matches<span class="badge hidden" id="matchCount">0</span></button>
+        <button data-tab="reactions">Reactions<span class="badge hot hidden" id="reactCount">0</span></button>
+        <button data-tab="admin" class="hidden" id="adminTab">Admin</button>
+      </nav>
+      <div class="who"><span class="chip"><span class="dot"></span><span id="whoName"></span></span>
+        <button class="btn sm ghost" id="logout">Log out</button></div>
+    </header>
+
+    <!-- ---------- My Node Market -->
+    <main id="tab-mine">
+      <div class="leaderbar card hidden" id="leaderbar">
+        <div class="leadercard"><div class="avatar" id="lbAvatar">?</div><div><b id="lbName"></b><small id="lbNode"></small></div></div>
+        <div class="spacer"></div>
+        <span class="label">Entering for</span>
+        <select class="in" id="leaderSelect"></select>
+        <button class="btn gold" id="newLeaderBtn">+ New community leader</button>
+      </div>
+
+      <div class="hero">
+        <div><h2>Your <em>Node Market</em> stars</h2>
+          <p>Write up to 5 things you can <b>offer</b> the community in the BID star, and up to 5 things you <b>need</b> in the ASK star. Type a title, press <kbd>Tab</kbd> for the description, <kbd>Tab</kbd> again for the next world. <b>🗓 When?</b> in a world sets how often (↻ Monthly) and a start and end.</p></div>
+        <button class="btn" id="detailsBtn" title="Your country, Nostr npub and email">✎ My details</button>
+      </div>
+
+      <section class="starblock bid" id="bidBlock"></section>
+      <section class="starblock ask" id="askBlock"></section>
+    </main>
+
+    <!-- ---------- All bids & asks -->
+    <main id="tab-market" class="hidden">
+      <div class="hero"><div><h2>The <em>Node Market</em> galaxy</h2><p>Every bid and ask from every community leader of My First Bitcoin.</p></div></div>
+      <div class="stats">
+        <div class="stat card"><b data-count="leaders">0</b><span>Community leaders</span></div>
+        <div class="stat card"><b data-count="bids">0</b><span>Open bids</span></div>
+        <div class="stat card"><b data-count="asks">0</b><span>Open asks</span></div>
+        <div class="stat card"><b data-count="countries">0</b><span>Countries</span></div>
+      </div>
+      <div class="card">
+        <div class="filters">
+          <div class="seg" id="typeSeg"><button data-v="" class="on">All</button><button data-v="Bid">Bids</button><button data-v="Ask">Asks</button></div>
+          <div class="seg" id="statusSeg"><button data-v="Open" class="on">Open</button><button data-v="Expired">Expired</button><button data-v="">All statuses</button></div>
+          <select class="in" id="freqFilter"><option value="">Every frequency</option><option>Once</option><option value="Weekly">↻ Weekly</option><option value="Monthly">↻ Monthly</option><option value="Quarterly">↻ Quarterly</option><option value="Ongoing">↻ Ongoing</option></select>
+          <select class="in" id="countryFilter"><option value="">All countries</option></select>
+          <input class="in" id="search" type="search" placeholder="Search, e.g. AI, LNbits, mentorship…"><span id="hits" class="hits"></span>
+        </div>
+        <div class="tablewrap"><table class="grid">
+          <thead><tr><th>Type</th><th>Title</th><th>Description</th><th>When</th><th>Who · Node</th><th>Country</th><th>Input date</th><th>Status</th><th>React</th></tr></thead>
+          <tbody id="marketBody"></tbody></table></div>
+      </div>
+    </main>
+
+    <!-- ---------- My matches -->
+    <main id="tab-matches" class="hidden">
+      <div class="hero"><div><h2>My <em>Matches</em></h2><p id="matchIntro">Where your bid meets someone's ask, or your ask meets someone's bid. Reach out to the community leader on Nostr.</p></div></div>
+      <div class="matches" id="matchList"></div>
+    </main>
+
+    <!-- ---------- Reactions -->
+    <main id="tab-reactions" class="hidden">
+      <div class="hero"><div><h2><em>Reactions</em></h2><p id="reactIntro">Leaders who want to help with your asks or are interested in your bids, and your own reactions. Accept one and you both see each other's Nostr npub and email.</p></div></div>
+      <div class="reactcols">
+        <section><h3 class="colhead">Received <span id="recvN"></span></h3><div id="recvList" class="rlist"></div></section>
+        <section><h3 class="colhead">Sent <span id="sentN"></span></h3><div id="sentList" class="rlist"></div></section>
+      </div>
+    </main>
+
+    <!-- ---------- Admin -->
+    <main id="tab-admin" class="hidden">
+      <div class="hero"><div><h2>Admin</h2><p>Community leaders in, all data out — as JSON.</p></div></div>
+      <div class="admin">
+        <div class="card"><h3>Import community leaders</h3>
+          <p>A JSON file with <code>{"leaders": [{"name", "node", "country", "npub", "email", "code", "bids", "asks"}]}</code>. Name + node is the key: importing again updates the leader.</p>
+          <input type="file" id="importFile" accept=".json,application/json" class="in">
+          <pre class="report hidden" id="importReport"></pre></div>
+        <div class="card"><h3>Export all data</h3>
+          <p>Every leader (without login codes) and every bid and ask, with type, status and input date.</p>
+          <button class="btn gold" id="exportBtn">⬇ Download JSON export</button></div>
+        <div class="card wide"><h3>New codes not yet handed over</h3>
+          <p>Codes of leaders added here. Give each leader their own code, then click <b>Handed over ✓</b>: the code is then removed from this list (only its hash stays in the database). Every code is also kept in <code>private/codes_handed_out.md</code>.</p>
+          <div class="tablewrap"><table class="grid"><thead><tr><th>Name</th><th>Node</th><th>Country</th><th>Email</th><th>Code</th><th></th></tr></thead>
+          <tbody id="codeBody"></tbody></table></div></div>
+        <div class="card wide"><h3>Community leaders</h3>
+          <div class="tablewrap"><table class="grid"><thead><tr><th>Name</th><th>Node</th><th>Country</th><th>npub</th><th>Email</th><th>Role</th><th></th></tr></thead>
+          <tbody id="leaderBody"></tbody></table></div></div>
+      </div>
+    </main>
+    <footer>Node Market · proof of concept for the My First Bitcoin General Members Meeting · <span id="ver"></span></footer>
+  </div>
+</div>
+
+<!-- new leader dialog -->
+<div class="modal hidden" id="leaderModal">
+  <form class="card" id="leaderForm">
+    <h3>New community leader</h3>
+    <p class="sub">Add the leader, then fill in their BID star and ASK star.</p>
+    <div class="two">
+      <label class="field"><span>Name *</span><input name="name" required autocomplete="off"></label>
+      <label class="field"><span>Node</span><input name="node" placeholder="e.g. Node BTC Curaçao" autocomplete="off"></label>
+      <label class="field"><span>Country</span><input name="country" list="countries" autocomplete="off"></label>
+      <label class="field"><span>Nostr npub</span><input name="npub" autocomplete="off"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="off"></label>
+      <label class="field"><span>Login code</span><input name="code" autocomplete="off" placeholder="empty: a new leader gets one, an existing leader keeps theirs"></label>
+    </div>
+    <datalist id="countries"></datalist>
+    <div class="err" id="leaderErr"></div>
+    <div class="foot"><button type="button" class="btn ghost" id="leaderCancel">Cancel</button><button class="btn gold" type="submit">Add and fill the stars ✦</button></div>
+  </form>
+</div>
+<!-- my details dialog -->
+<div class="modal hidden" id="detailsModal">
+  <form class="card" id="detailsForm">
+    <h3>My details</h3>
+    <p class="sub" id="detailsWho"></p>
+    <div class="two">
+      <label class="field"><span>Country</span><input name="country" list="countries" maxlength="80" autocomplete="off"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" maxlength="200" autocomplete="off"></label>
+    </div>
+    <label class="field"><span>Nostr npub</span><input name="npub" maxlength="200" autocomplete="off" spellcheck="false" placeholder="npub1…"></label>
+    <p class="sub">Other leaders see your npub and email only after you accept their reaction, or they accept yours, and on My Matches. Only share your <b>npub</b>, never your nsec. Your name and node are changed by the admin.</p>
+    <div class="err" id="detailsErr"></div>
+    <div class="foot"><button type="button" class="btn ghost" id="detailsCancel">Cancel</button><button class="btn gold" type="submit">Save ✦</button></div>
+  </form>
+</div>
+<!-- react dialog -->
+<div class="modal hidden" id="reactModal">
+  <form class="card" id="reactForm">
+    <h3 id="reactTitle">React</h3>
+    <div class="reactitem" id="reactItem"></div>
+    <label class="field"><span id="reactLabel">Message (optional)</span><textarea name="message" rows="4" maxlength="500"></textarea></label>
+    <p class="sub">The owner sees your name, node and message. When they accept, you both see each other's npub and email.</p>
+    <div class="err" id="reactErr"></div>
+    <div class="foot"><button type="button" class="btn ghost" id="reactCancel">Cancel</button><button class="btn gold" type="submit" id="reactSend">Send ✦</button></div>
+  </form>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
