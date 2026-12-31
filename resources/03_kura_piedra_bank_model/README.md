@@ -19,3 +19,19 @@ A spreadsheet of a small fictional bank, Kura Piedra Bank. It shows how a bank t
 2. Lower the reserve percentage. Ask: where did the new money come from?
 3. Open Bank Statements. Ask: who owns what, and who pays whom?
 4. Close with the comparison: in Bitcoin nobody can lend out your coins while you hold your keys.
+
+## About this resource
+
+- **Resource number:** BTCCuracaoInstitute-2026-0003 · **Version:** 1
+- **Where to find it:** https://github.com/btccuracao/myfirstbitcoin-education-resources/tree/main/resources/03_kura_piedra_bank_model
+- **Feedback:** for questions about this resource, send an email to btccuracaoinstitute@gmail.com. This address is only for feedback on how to improve a resource.
+
+## Open source and disclaimer
+
+This resource is open source and is used in the My First Bitcoin education programme.
+
+It is for educational purposes only. All persons, names, banks and stories in it are fictional. The stories are told by the instructor to explain an idea; they are not statements or positions of BTC Curacao Institute, and nothing in this resource is financial advice.
+
+BTC Curacao Institute is not liable for any use of this resource, or for anything an instructor says while using it.
+
+Don't trust, verify: check everything in this resource yourself.
